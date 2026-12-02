@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Welcome to the Library</h1>
+  <p>Keep track of your books.</p>
+
+  <p>
+    <a href="{% url 'book-index' %}">See all books</a> |
+    <a href="{% url 'book-create' %}">Add a new book</a>
+  </p>
+
+  {% if user.is_authenticated %}
+    <p>Hello, {{ user.username }}</p>
+    <form action="{% url 'logout' %}" method="post">
+      {% csrf_token %}
+      <button type="submit">Sign Out</button>
+    </form>
+  {% else %}
+    <a href="{% url 'login' %}"><button type="button">Sign In</button></a>
+    <a href="{% url 'signup' %}"><button type="button">Sign Up</button></a>
+  {% endif %}
+{% endblock %}

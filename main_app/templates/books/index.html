@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Books</h1>
+  {% for book in books %}
+    <div>
+      <a href="{% url 'book-detail' book.id %}">{{ book.title }}</a> by {{ book.author }}
+    </div>
+  {% empty %}
+    <p>No books yet.</p>
+  {% endfor %}
+{% endblock %}
